@@ -44,6 +44,12 @@ describe('desktop git facade', () => {
     expect(api).not.toHaveBeenCalled()
   })
 
+  it('returns no bridge after the renderer window has been torn down', () => {
+    vi.stubGlobal('window', undefined)
+
+    expect(desktopGit()).toBeUndefined()
+  })
+
   it('routes reads through the backend REST mirror on a remote gateway', async () => {
     $connection.set({ mode: 'remote' } as never)
 
